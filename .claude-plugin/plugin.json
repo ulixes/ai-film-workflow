@@ -1,6 +1,6 @@
 {
   "name": "ai-film",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Make a short AI film step by step: shot list, grey capsule blockout in Blender, reference pictures, prompt, draft, film.",
   "author": {
     "name": "ulixes",

@@ -17,7 +17,7 @@ Replace what stands in [brackets]. Keep the rest: these sentences are there beca
 | 7. Objects and clothes on their own | words, or the outfit sheets | 16:9 |
 | 8. Someone whose face stays hidden | words only | 16:9 |
 
-Make three or four faces first and let the user choose one. Everything after that is an edit, so the person stays the same person. The face and the sheet each need their own yes, because every outfit is made from them. The other pictures of a scene can be shown together.
+Ask three times, each time with the price: first for three or four faces of each person, so the user can choose, then for the sheets of the chosen faces, then for all other pictures of the scene together. Everything is an edit of the face and the sheet, so the person stays the same person, and a mistake in them comes back in every picture.
 
 Look at every picture at full size before you show it: fingers, both arms and legs, logos, writing, the same face.
 
@@ -30,7 +30,7 @@ higgsfield generate cost seedream_5_5 --prompt "$(cat prompts/pictures/anna_shee
   --image refs/characters/anna_face.png --aspect_ratio 16:9 --resolution 2k
 ```
 
-Without `--image` it makes a picture from words only. Several `--image` flags are read in their order: the first image, the second image. After the yes run it with `create` in place of `cost` and `--wait` at the end, and save the picture from the link it prints with `curl -fL -o refs/characters/anna_sheet.png "<the link>"`.
+Without `--image` it makes a picture from words only. The price is the same with and without, so leave `--image` out to ask the price of a picture whose reference does not exist yet. Several `--image` flags are read in their order: the first image, the second image. After the yes run it with `create` in place of `cost` and `--wait` at the end, and save the picture from the link it prints with `curl -fL --create-dirs -o refs/characters/anna_sheet.png "<the link>"`.
 
 ## 1. Face
 
@@ -78,7 +78,7 @@ Needed when the camera looks across a street or back into a room. Attach picture
 
 > Photograph of the same street as in the reference image, at the same moment, taken from a different camera position. The photographer now stands [where] and looks [where]. From near to far: [what the camera sees now]. Keep the same stone, the same colours and the same kinds of plants, so that both pictures clearly show one place.
 
-Then use only one picture of the place in a clip, the one that matches the camera.
+In one clip use only one picture of each place, the one that matches the camera.
 
 ## 7. Objects
 

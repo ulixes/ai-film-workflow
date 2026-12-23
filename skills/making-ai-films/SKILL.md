@@ -22,7 +22,7 @@ Leave the video model nothing to guess. The blockout gives it the camera, the cu
 
 Do steps 1 and 2 for the whole film first and join the blockouts, so the user can watch it in grey from start to end. Then take one scene at a time through steps 3 to 5. If the user asks for one scene only, do the steps for that scene. When the user asks what comes next, it is the first step in the table whose file is missing.
 
-**Credits.** `higgsfield account status` shows what is left, and `higgsfield generate cost <model> …` gives a price without spending. Before each paid step say what you will make, what it costs and how many credits are left, then wait for a yes. One yes covers exactly what you named: all pictures of a scene can be one question, a second try is a new one. "Make it" and "do it fast" are not a yes to a price.
+**Credits.** `higgsfield account status` shows what is left, and `higgsfield generate cost <model> …` gives a price without spending. Before each paid step say what you will make, what it costs and how many credits are left, then wait for a yes. One yes covers exactly what you named: several pictures can be one question, a second try is a new one. "Make it" and "do it fast" are not a yes to a price.
 
 ## Working with the other two skills
 
@@ -30,10 +30,10 @@ Do steps 1 and 2 for the whole film first and join the blockouts, so the user ca
 
 - **Blender stays closed.** Use `blockout.py` (step 2) where that skill talks about the Blender MCP. Build and look until the sheets are right, then render the video, because the user plays `reference.mp4`. Only if the user has Blender open with the MCP and wants to work there, follow that skill as written.
 - **Ask its questions once**, with the shot list, for the whole film. Every question has a default.
-- **The shot list starts without prompts.** In step 1 the HTML holds scenes, shots and seconds, in `shotlist/` in the project. The prompts are added in step 4.
+- **The shot list starts without prompts.** In step 1 each scene in the HTML has a table of its shots in the place of the prompt: number, seconds, what we see, camera. Save it in `shotlist/` in the project. The prompts are added in step 4.
 - **One scene is one prompt**, written for the draft model in step 5, and it is as long as its scene, never filled up to 15 seconds. The order is always: blockout line, colour key, rules, timing, then style, characters, scene, cuts.
-- **The style block is a start.** Change its light line to the light of your scene. As it stands it forbids every lamp and every glow.
-- **The pace in step 1 below** goes before the numbers in both skills.
+- **The style block is a template.** Change its light line to the light of your scene: as it stands it forbids every lamp and every glow. Take out "Characters never standing" when someone stands and waits.
+- **The pace in step 1 below** replaces the numbers in both skills.
 
 ## 1. Shot list
 
@@ -45,7 +45,10 @@ Do steps 1 and 2 for the whole film first and join the blockouts, so the user ca
 
 - One striped capsule per person, one plain colour per object, grey boxes for the place. The capsules stay rigid and plain, without eyes, heads, arms or legs, even though the blockout skill offers them: the video model copies every body movement it sees, so a stand-in with moving arms becomes a person who moves like a robot. The acting comes from the words.
 - `examples/bakery.toml` is a finished vertical scene to start from, with three shots, a room and something that is carried.
-- An object that changes hands needs a `path` key at the same spot just before and just after, or it jumps. A person needs about a second to turn round.
+- Handing something over: leave half a second between the two `carry` windows, for example `t = [0.0, 3.0]` for her and `t = [3.5, 6.0]` for him. In between, the object moves from hand to hand on its own. If the windows touch, it jumps.
+- Picking something up: give the object a `path` key where it lies, half a second before its `carry` window starts. Putting it down: the same, half a second after the window ends. Without that key it hangs in the air.
+- A turn starts at a `face` key and slows down at the end. At the normal speed of 220 degrees a second a half turn takes 1.2 seconds and looks right, but a quarter turn looks like a jerk. For a calm quarter turn put `turn_rate = 100` on the person.
+- A `face` holds until the next `path` key. After that the person faces the way they walk. To keep them looking the same way, repeat `face` on each of their `path` keys.
 - Look at every sheet and at `plan.png` yourself before the user sees anything, and at `strip` once the video is there. It shows what happens between the stills of the sheets.
 - An explanation built from stills has no blockout. A plain grey clip of the same length holds its place in the grey film.
 
@@ -69,9 +72,10 @@ Read `references/reference-pictures.md` before the first one. It has the order, 
 
 ## 4. Prompt
 
-The top half comes word for word from `output/sceneN/prompt.txt`: the blockout line, the colour key, the rules and the timing. In the colour key, name the picture for each capsule and block, or describe it in words when it has none. `examples/bakery_prompt.txt` is a finished one.
+The top half comes word for word from `output/sceneN/prompt.txt`: the blockout line, the colour key, the rules and the timing. `examples/bakery_prompt.txt` is a finished one.
 
-- The @Image numbers follow the order in which you attach the pictures.
+- Once the pictures exist, give each person, each object and the place a `ref` key with the path of its picture in the shot file, and run `build` again. The colour key then names the @Image numbers, `references.txt` lists the order in which to attach them, and the video stays as it is. What has no picture is described in words, in `role`.
+- A plain capsule has no front. Say in every cut which way each person faces: left, right, toward us or away.
 - Write acting as what the eyes, hands and breath do, at the size a real person would do it. For a quiet moment say what she does not do as well ("she does not speak and does not smile in this clip").
 - When two capsules are one person (a mirror, an over-the-shoulder), say so in the colour key.
 - When an object's block colour is not its real colour, say so: "The top is coral, never green."
@@ -84,7 +88,7 @@ One scene is one clip with all its shots in it. Attach `reference.mp4` as the vi
 higgsfield generate cost seedance_2_0_mini --prompt "$(cat prompts/scene1_v1.txt)" \
   --video output/scene1/reference.mp4 --image refs/characters/anna_red_coat.png --image refs/places/kitchen.png \
   --aspect_ratio 9:16 --duration 9 --resolution 720p
-curl -fL -o drafts/scene1_v1.mp4 "<the link>"
+curl -fL --create-dirs -o drafts/scene1_v1.mp4 "<the link>"
 python3 <skill>/scripts/film.py compare output/scene1/reference.mp4 drafts/scene1_v1.mp4
 ```
 
