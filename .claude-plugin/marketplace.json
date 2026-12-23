@@ -1,0 +1,22 @@
+{
+  "name": "ai-film-workflow",
+  "owner": {
+    "name": "ulixes",
+    "url": "https://github.com/ulixes"
+  },
+  "description": "Skills for making short AI films with Claude, Blender and a video model.",
+  "plugins": [
+    {
+      "name": "ai-film",
+      "source": "./",
+      "description": "Shot list, blockout, reference pictures, prompt, draft and film, in one guided process.",
+      "keywords": [
+        "video",
+        "film",
+        "blender",
+        "blockout",
+        "seedance"
+      ]
+    }
+  ]
+}

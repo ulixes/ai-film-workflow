@@ -1,0 +1,230 @@
+# An example to start from: 8 seconds, vertical, three shots, a room, one person, something that is carried.
+# Copy it to shots/scene1.toml in the project, then build it. examples/bakery_prompt.txt is its prompt.
+#
+# The answers of the user:
+#   1 Style          professional commercial (180 degree rule, no shake)
+#   5 Camera feel    dolly on every shot
+#   6 Lenses         a lens per shot: 28 at the oven, 35 for the walk, 65 for the face
+#   7 Depth of field per shot: f/5.6, f/5.6, f/2.8
+#
+# The line: he works and walks on one north to south line, oven in the north, counter in the south.
+# Camera side: east of that line or straight on it, in every shot (bearings 115, 180, 160).
+
+name = "scene1"
+brief = "A vertical scene of 8 seconds. A baker in his fifties takes a tray of bread out of the oven, carries it to the counter and smells it. He is happy."
+fps = 24
+aspect = "9:16"
+sensor = "full_frame"
+look = "Early morning light from the window in the back wall, a warm glow from the open oven, thin steam over the bread, a little flour dust in the air, natural motion blur, fine film grain."
+check_at = [0.6, 1.8, 2.2, 3.2, 4.6, 5.6, 6.5, 7.6]
+
+[place]
+kit = "room"
+width = 7.0
+depth = 8.0
+height = 3.0
+door = "none"
+window = "none"
+furniture = "none"
+describe = "a small family bakery early in the morning: a wide bread oven in the back wall with its low door open, a wide window left of the oven, a tall cooling rack right of it, and a long wooden work counter in front"
+
+# ---------------------------------------------------------------- the oven, back wall, centre x = 0.45
+[[set]]
+name = "oven_base"
+box = [1.7, 1.0, 0.92]
+at = [0.45, 3.5, 0.0]
+shade = 0.36
+[[set]]
+name = "oven_cheek_l"
+box = [0.2, 1.0, 0.34]
+at = [-0.3, 3.5, 0.92]
+shade = 0.36
+[[set]]
+name = "oven_cheek_r"
+box = [0.2, 1.0, 0.34]
+at = [1.2, 3.5, 0.92]
+shade = 0.36
+[[set]]
+name = "oven_dark_back"
+box = [1.3, 0.06, 0.34]
+at = [0.45, 3.96, 0.92]
+shade = 0.05
+[[set]]
+name = "oven_dark_floor"
+box = [1.3, 0.92, 0.005]
+at = [0.45, 3.47, 0.92]
+shade = 0.05
+[[set]]
+name = "oven_dark_l"
+box = [0.01, 0.92, 0.33]
+at = [-0.195, 3.47, 0.925]
+shade = 0.05
+[[set]]
+name = "oven_dark_r"
+box = [0.01, 0.92, 0.33]
+at = [1.095, 3.47, 0.925]
+shade = 0.05
+[[set]]
+name = "oven_top"
+box = [1.7, 1.0, 0.74]
+at = [0.45, 3.5, 1.26]
+shade = 0.36
+[[set]]
+name = "oven_hood"
+box = [1.0, 0.7, 0.98]
+at = [0.45, 3.65, 2.0]
+shade = 0.42
+[[set]]
+name = "oven_door"
+box = [1.3, 0.34, 0.03]
+at = [0.45, 2.83, 0.88]
+shade = 0.62
+
+# ---------------------------------------------------------------- window left of the oven, cooling rack right of it
+# The window runs to the oven and up out of the close shot, so none of its edges stands behind his head.
+[[set]]
+name = "window"
+box = [2.5, 0.06, 1.8]
+at = [-1.75, 3.95, 1.0]
+shade = 0.70
+[[set]]
+name = "rack"
+box = [0.6, 0.5, 1.8]
+at = [2.0, 3.65, 0.0]
+shade = 0.44
+
+# ---------------------------------------------------------------- the work counter, he stands behind it
+[[set]]
+name = "counter_body"
+box = [2.6, 0.65, 0.86]
+at = [0.3, -1.25, 0.0]
+shade = 0.38
+[[set]]
+name = "counter_top"
+box = [2.8, 0.78, 0.06]
+at = [0.3, -1.25, 0.86]
+shade = 0.54
+# ---------------------------------------------------------------- cast
+# A half turn takes about 1.1 s. 14 degrees first, so it starts softly and goes past the camera, not away from it.
+[[cast]]
+id = "baker"
+name = "the baker"
+color = "blue"
+height = 1.78
+role = "a man in his fifties, broad shoulders, short grey hair, a trimmed grey beard, white T-shirt under a blue linen apron, flour on his forearms"
+path = [
+  {t = 0.0, at = [0.45, 2.2], face = 0},
+  {t = 1.2, at = [0.45, 1.95], face = 0},
+  {t = 1.35, at = [0.45, 1.95], face = 14},
+  {t = 1.45, at = [0.45, 1.95], face = 179},
+  {t = 2.3, at = [0.42, 1.62], face = 180},
+  {t = 4.2, at = [0.3, -0.55], face = 180},
+  {t = 8.0, at = [0.3, -0.55], face = 180},
+]
+
+# Two equal positions in a row where it changes hands (1.2 and 1.3, 4.25 and 4.35), so it never jerks.
+# He stands still at both moments: his turn starts after the first, his walk has ended before the second.
+[[cast]]
+id = "tray"
+name = "the baking tray"
+kind = "box"
+color = "green"
+size = [0.66, 0.46, 0.03]
+role = "a flat tray of dark steel, never green"
+carry = [{who = "baker", t = [1.3, 4.25], offset = [0.0, 0.46, 1.0]}]
+path = [
+  {t = 0.0, at = [0.45, 3.3, 0.93]},
+  {t = 1.2, at = [0.45, 2.41, 1.0]},
+  {t = 4.35, at = [0.3, -1.01, 1.0]},
+  {t = 4.7, at = [0.3, -1.16, 0.92]},
+  {t = 8.0, at = [0.3, -1.16, 0.92]},
+]
+
+# Four loaves in two rows. Three stay on the tray, the fourth is the one he smells.
+[[cast]]
+id = "loaf_a"
+group = "loaves of bread"
+kind = "box"
+color = "orange"
+size = [0.26, 0.17, 0.11]
+role = "round country loaves, golden brown, crusty, still steaming"
+attach = {to = "tray", offset = [-0.16, 0.11, 0.03]}
+[[cast]]
+id = "loaf_b"
+group = "loaves of bread"
+kind = "box"
+color = "orange"
+size = [0.26, 0.17, 0.11]
+attach = {to = "tray", offset = [0.16, 0.11, 0.03]}
+[[cast]]
+id = "loaf_c"
+group = "loaves of bread"
+kind = "box"
+color = "orange"
+size = [0.26, 0.17, 0.11]
+attach = {to = "tray", offset = [0.16, -0.11, 0.03]}
+[[cast]]
+id = "loaf"
+group = "loaves of bread"
+kind = "box"
+color = "orange"
+size = [0.26, 0.17, 0.11]
+carry = [{who = "tray", t = [0.0, 5.1], offset = [-0.16, -0.11, 0.03]}]
+path = [
+  {t = 5.2, at = [0.46, -1.05, 0.95]},
+  {t = 6.1, at = [0.3, -0.88, 1.48]},
+  {t = 7.0, at = [0.3, -0.88, 1.48]},
+  {t = 7.5, at = [0.3, -0.92, 1.22]},
+  {t = 8.0, at = [0.3, -0.92, 1.22]},
+]
+
+# ---------------------------------------------------------------- shots
+[[shots]]
+name = "oven"
+end = 2.5
+lens = 28
+fstop = 5.6
+feel = "dolly"
+subject = "baker"
+focus = "tray"
+keep = ["baker"]
+action = "The baker stands at the open oven and draws the tray with four hot loaves out toward himself, a folded cloth in each hand. He steps back from the heat and turns round with the tray, toward the counter."
+[[shots.camera]]
+move = "push_in"
+from = {bearing = 115, distance = 2.7, height = 1.6, aim_h = 1.0, screen = [-0.42, 0.0]}
+to = {screen = [0.12, 0.0]}      # makes room for the tray on the left as he turns
+distance = 0.2
+anchor = "start"
+ease = [0.52, 0.2, 0.68, 0.88]
+
+[[shots]]
+name = "walk"
+end = 4.75
+lens = 35
+fstop = 5.6
+feel = "dolly"
+subject = "baker"
+keep = ["baker"]
+action = "He carries the tray from the oven to the counter, holding it level, his eyes on the bread. He stops behind the counter and sets the tray down on it."
+[[shots.camera]]
+move = "pull_out"
+from = {bearing = 180, distance = 3.95, height = 1.65, aim_h = 1.15}
+distance = 0.35
+anchor = "start"                 # the camera stays on the far side of the counter, he comes to it
+ease = "linear"
+
+[[shots]]
+name = "smell"
+end = 8.0
+lens = 65
+fstop = 2.8
+feel = "dolly"
+subject = "baker"
+focus = "baker"
+keep = ["baker"]
+action = "Behind the counter he lifts one loaf from the tray with both hands, holds it under his nose, closes his eyes and breathes in slowly. He lowers the loaf to his chest and a small, content smile stays on his face. He does not speak."
+[[shots.camera]]
+move = "push_in"
+from = {bearing = 160, size = 1.5, height = 1.55, screen = [0.24, 0.0]}
+to_size = 1.12
+ease = "linear"

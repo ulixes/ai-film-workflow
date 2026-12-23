@@ -1,0 +1,45 @@
+Blockout reference
+@Video1 is a coarse-blockout reference. Follow it exactly for camera position, camera movement, lens perspective and cut timing, and for where each subject is, how large it is in frame, which way it faces and when it moves. Do not copy how it looks.
+
+Colour key
+The blue and black striped capsule is the baker, @Image1: a man in his fifties, broad shoulders, short grey hair, a trimmed grey beard, white T-shirt under a blue linen apron, flour on his forearms.
+The green box is the baking tray: a flat tray of dark steel, never green.
+The 4 orange boxes are loaves of bread: round country loaves, golden brown, crusty, still steaming.
+The grey geometry is the set, @Image2: a small family bakery early in the morning: a wide bread oven in the back wall with its low door open, a wide window left of the oven, a tall cooling rack right of it, and a long wooden work counter in front.
+
+Rules
+The capsules carry no body motion. Give every character natural human movement that fits the action: real steps, weight shifts, gestures, head turns, breathing. Each character keeps the position, path, speed and facing of their capsule.
+No capsule, stripe, white dot, coloured block or grey blockout geometry may ever appear in the result.
+Discard the grey look completely. Lighting, colour, texture and set detail come from this text and the reference images.
+
+Timing
+3 shots in one clip of 8.00 s. Hard cuts at exactly 2.50 s, 4.75 s. Every cut matches @Video1 to the frame. No dissolves.
+
+Style: 8K IMAX. Photorealistic, no 3D render, no game engine.
+Lighting: Early morning sun through one window behind him, camera on the shadow side, light haze of flour in the air. A faint ember red glow inside the oven, no other lamp.
+Color: 60:30:10, dominant / secondary / accent.
+Camera: Physical cine lens. 180° shutter motion blur.
+Skin: Pore-level realism, vellus hair, asymmetric moles, capillary flush, pore-shadow matching on-set light.
+Acting: Hollywood, micro-pauses before reactions, precise eye-line, living eyes with catch-lights, chest rise from breathing. Characters never standing, always reacting.
+Physics: Gravity and inertia respected, mass has real weight, correct contact shadows. No floating props.
+Composition: Rule of thirds + golden ratio. Every person moving from frame one.
+Continuity: Characters, props, environment identical across every cut. No identity drift.
+Technical: 24fps smooth motion. 8K detail. No jitter.
+Audio: Environmental SFX only. No music. No subtitles.
+
+Characters:
+THE BAKER, mid fifties, broad shoulders, short grey hair, a trimmed grey beard, deep creases at the corners of his brown eyes. Plain white cotton T-shirt, a washed blue linen apron tied at the waist, flour on his forearms. He has done this every morning for thirty years: calm, unhurried, not one wasted movement. He is alone.
+
+Scene:
+A small family bakery just after sunrise. The wide bread oven stands in the back wall, its low steel door folded down, the baking chamber dark with a faint ember red deep inside. A tall window fills the wall left of the oven, a cooling rack stands right of it, and a long, worn wooden counter runs across the front of the room, three steps from the oven. The baker starts at the oven with his back half turned to the camera, turns round, comes to the counter and stays behind it, facing us. The window behind him is the only light: pale morning sun that rims his hair, his shoulders and the steam, and leaves his face in soft shade. Flour dust hangs in the light. Pale plaster and worn wood dominate, the washed blue of the apron comes second, the gold of the bread is the accent.
+
+CUT 1 (2.5 s), Wide shot, eye level, 28mm, slow push in:
+Three-quarter view from behind, the baker on the left of frame, the open oven on the right. With a folded white cloth in each hand he draws the tray out of the dark oven in one steady pull. Steel scrapes on stone, the crusts crackle. The heat meets his face, he narrows his eyes and takes one short step back. For a moment he lets the weight settle in his hands. Then he turns round, past the camera, elbows close to his body, the four loaves level in front of him, steam trailing after them. His eyes stay on the bread. Moderate depth of field, the room stays readable.
+
+CUT 2 (2.25 s), Wide shot, eye level, 35mm, slow pull out:
+Straight from the front, across the wooden counter in the foreground, the oven behind him. He walks toward us with the tray at belt height, three unhurried steps, shoulders loose, soles soft on the tiles. He stops behind the counter, lowers the tray and sets it down. The steel knocks once on the wood. His shoulders sink a little as the weight leaves his arms. Moderate depth of field.
+
+CUT 3 (3.25 s), Medium shot, eye level, 65mm, slow push in, shallow depth of field:
+The baker from the waist up, a little right of centre, his body turned slightly to the left of frame, the window soft and bright behind him. The tray lies in front of him, the two cloths beside it, his hands are bare. He takes the loaf closest to him, on the right of frame, in both hands and lifts it until the crust is just under his nose. His eyes close. He breathes in through the nose, slowly, his chest rises and is still for a moment, steam drifts through his beard. He lowers the loaf to his chest and opens his eyes, still looking at the bread, and a small smile comes by itself: first the corners of his eyes crease, then the mouth follows. It stays until the end. The other three loaves stay on the tray. He does not speak, does not laugh and does not look into the camera. His eyes are the sharpest point of the picture.
+
+Audio: only natural sound, the low hum of the oven, crackling crusts, his steps, steel on wood, one long breath in. No music, no voice.

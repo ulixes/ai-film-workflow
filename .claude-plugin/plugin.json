@@ -1,0 +1,21 @@
+{
+  "name": "ai-film",
+  "version": "1.0.0",
+  "description": "Make a short AI film step by step: shot list, grey capsule blockout in Blender, reference pictures, prompt, draft, film.",
+  "author": {
+    "name": "ulixes",
+    "url": "https://github.com/ulixes"
+  },
+  "homepage": "https://github.com/ulixes/ai-film-workflow",
+  "repository": "https://github.com/ulixes/ai-film-workflow",
+  "keywords": [
+    "video",
+    "film",
+    "blender",
+    "blockout",
+    "shot-list",
+    "seedance",
+    "higgsfield",
+    "storyboard"
+  ]
+}
